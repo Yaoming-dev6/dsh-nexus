@@ -1,0 +1,11 @@
+.env
+.env.*
+!.env.example
+.nexus/
+.dsh/
+node_modules/
+nexus.config.json
+*.log
+*.jsonl
+*.zip
+*.tgz

@@ -1,0 +1,57 @@
+{
+  "name": "dsh-nexus",
+  "version": "1.8.0",
+  "type": "module",
+  "license": "MIT",
+  "description": "Nexus 中枢：记忆兜底 + 派活 + 守卫 + 面板，四合一单包",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": "./lib/index.js",
+    "./icon": "./icon.svg",
+    "./locale/*.json": "./locale/*.json",
+    "./client": "./client.js",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "client.js",
+    "lib",
+    "cordis.patch.yml",
+    "nexus.config.example.json",
+    "README.md",
+    "INSTALL.md",
+    "LICENSE",
+    "locale",
+    "icon.svg",
+    "restore.ps1",
+    "tools",
+    "tests",
+    "docs",
+    "SHA256SUMS.json"
+  ],
+  "scripts": {
+    "prepack": "node tools/verify-pack.mjs",
+    "verify": "node tools/verify-pack.mjs",
+    "verify:hashes": "node tools/verify-release.mjs",
+    "test": "node tests/e2e.mjs"
+  },
+  "engines": {
+    "node": ">=24.9.0",
+    "dsh": "0.2.2-rc.5"
+  },
+  "dsh": {
+    "manifestVersion": 1,
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-ui-conversation",
+        "@deepseek-ai/dsh-client-ui-workspace",
+        "@deepseek-ai/dsh-client-ui-session",
+        "@deepseek-ai/dsh-client-ui-sidebar-right",
+        "@deepseek-ai/dsh-client-locale"
+      ]
+    }
+  }
+}

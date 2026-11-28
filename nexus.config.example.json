@@ -1,0 +1,63 @@
+{
+    "configVersion":  1,
+    "enabled":  true,
+    "providers":  {
+
+                  },
+    "memoryRoot":  "",
+    "memory":  {
+                   "enabled":  true,
+                   "shared":  true,
+                   "anchorsTokenBudget":  400,
+                   "extract":  {
+                                   "maxMsPerStep":  10,
+                                   "minScore":  3
+                               },
+                   "budget":  {
+                                  "enabled":  true,
+                                  "cooldownMinutes":  30,
+                                  "maxPerDay":  4
+                              },
+                   "buffer":  {
+                                  "expireDays":  14,
+                                  "maxRecords":  2000,
+                                  "maxBytes":  20971520
+                              }
+               },
+    "delegate":  {
+                     "enabled":  true,
+                     "maxConcurrent":  3,
+                     "queueLimit":  20,
+                     "timeoutMinutes":  15,
+                     "autoRetry":  0,
+                     "autoRetryDelayMs":  3000,
+                     "notifyMode":  "off",
+                     "dispatch":  "advisory",
+                     "forceDispatch":  false,
+                     "forceDispatch_deprecated":  "旧键（deprecated）：true 时派单语义记作 legacy 并在状态里标注；1.7.1 起只作委派提醒、不按工具名禁止中枢。要硬拦请写 delegate.dispatch=enforced。",
+                     "inheritPermissions":  true,
+                     "inheritPermissionsOnTarget":  false,
+                     "allowNativeOnHub":  false,
+                     "resultChars":  6000,
+                     "dataDir":  "",
+                     "defaultProvider":  "",
+                     "defaultModel":  "",
+                     "defaultReasoningEffort":  "",
+                     "receiptMode":  "task",
+                     "notifyHub":  true,
+                     "reconcileStaleMinutes":  30,
+                     "receiptMidTurn":  true
+                 },
+    "safety":  {
+                   "enabled":  true,
+                   "guardMode":  "warn"
+               },
+    "panel":  {
+                  "enabled":  true
+              },
+    "ledger":  {
+                   "enabled":  true,
+                   "spinningWindow":  5,
+                   "spinningRepeat":  3
+               }
+}

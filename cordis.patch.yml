@@ -1,0 +1,8 @@
+# dsh-nexus：只挂一个宿主 fiber。
+# 四块开关与参数都在 <profile>/nexus.config.json（或 configFile 指定的那份），
+# 这里不写业务配置，避免"一份配置"散成两处。
+- insert:
+    - id: dsh-nexus
+      name: dsh-nexus
+      config:
+        configFile: ''
